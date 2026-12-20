@@ -57,12 +57,12 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/EXPORT.loader.js";
+      var loaderUrl = buildUrl + "/WebGL_GitHub.loader.js";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/EXPORT.data",
-        frameworkUrl: buildUrl + "/EXPORT.framework.js",
-        codeUrl: buildUrl + "/EXPORT.wasm",
+        dataUrl: buildUrl + "/WebGL_GitHub.data",
+        frameworkUrl: buildUrl + "/WebGL_GitHub.framework.js",
+        codeUrl: buildUrl + "/WebGL_GitHub.wasm",
         streamingAssetsUrl: "StreamingAssets",
 
         // If you have a custom web site structure, or want to place multiple Unity build instances on the same page,
@@ -119,15 +119,7 @@
         fullscreenContainer.style.height = "600px";
       }
 
-// Desactivar la detección de JSPI antes de cargar Unity
-try {
-  Object.defineProperty(WebAssembly, "promising", {
-    value: undefined,
-    configurable: true
-  });
-} catch (e) {
-  console.warn("No se pudo modificar WebAssembly.promising", e);
-}
+
       var script = document.createElement("script");
       script.src = loaderUrl;
       script.onload = () => {
