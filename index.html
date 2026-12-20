@@ -119,7 +119,15 @@
         fullscreenContainer.style.height = "600px";
       }
 
-
+// Desactivar la detección de JSPI antes de cargar Unity
+try {
+  Object.defineProperty(WebAssembly, "promising", {
+    value: undefined,
+    configurable: true
+  });
+} catch (e) {
+  console.warn("No se pudo modificar WebAssembly.promising", e);
+}
       var script = document.createElement("script");
       script.src = loaderUrl;
       script.onload = () => {
